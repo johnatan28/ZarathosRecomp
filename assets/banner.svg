@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="ZarathosRecomp — Ghost Rider (2007), PlayStation 2 to native PC">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050304"/>
+      <stop offset="0.6" stop-color="#1c0604"/>
+      <stop offset="1" stop-color="#4a0f05"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff7a1a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffd27a"/>
+      <stop offset="0.45" stop-color="#ff7a1a"/>
+      <stop offset="1" stop-color="#c41e0a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe3a3"/>
+      <stop offset="0.6" stop-color="#ff9a2e"/>
+      <stop offset="1" stop-color="#c8320f"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#140806"/>
+      <stop offset="1" stop-color="#050304"/>
+    </linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000" opacity="0.18"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="360" fill="url(#sky)"/>
+
+  <!-- hellfire horizon glow -->
+  <ellipse cx="1000" cy="250" rx="320" ry="120" fill="url(#glow)"/>
+
+  <!-- mesas -->
+  <g fill="#0b0405">
+    <path d="M900 250 h40 l8 -30 h56 l10 30 h30 l6 -18 h40 l8 18 h202 v20 H900z"/>
+    <path d="M880 262 l24 -14 h70 l16 14z" opacity="0.8"/>
+  </g>
+
+  <!-- road to the horizon with burning trail -->
+  <path d="M960 252 L1200 340 V360 H760 Z" fill="url(#road)"/>
+  <g stroke="#ffb347" stroke-width="3" stroke-linecap="round" opacity="0.85">
+    <line x1="958" y1="258" x2="956" y2="268"/>
+    <line x1="952" y1="280" x2="948" y2="298"/>
+    <line x1="942" y1="316" x2="934" y2="350"/>
+  </g>
+  <g fill="url(#fire)" opacity="0.9">
+    <path d="M960 360 q10 -40 24 -70 q4 30 16 40 q6 -26 12 -44 q14 34 20 74z"/>
+    <path d="M1070 360 q6 -26 16 -46 q4 18 10 26 q6 -16 10 -30 q10 26 12 50z" opacity="0.7"/>
+  </g>
+
+  <!-- emblem: a burning wheel bound by a chain -->
+  <g transform="translate(127 153)">
+    <g fill="url(#fire)">
+      <path d="M-40 10 q-8 -40 10 -72 q2 26 14 34 q0 -34 18 -56 q4 30 18 40 q8 -22 22 -32 q-2 30 8 46 q14 -10 18 -26 q14 36 -34 70z"/>
+    </g>
+    <circle r="40" fill="#0b0405" stroke="#ff9a2e" stroke-width="5"/>
+    <circle r="14" fill="none" stroke="#ff9a2e" stroke-width="4"/>
+    <g stroke="#ff9a2e" stroke-width="3" stroke-linecap="round">
+      <line x1="0" y1="-14" x2="0" y2="-38"/><line x1="0" y1="14" x2="0" y2="38"/>
+      <line x1="-14" y1="0" x2="-38" y2="0"/><line x1="14" y1="0" x2="38" y2="0"/>
+      <line x1="-10" y1="-10" x2="-27" y2="-27"/><line x1="10" y1="10" x2="27" y2="27"/>
+      <line x1="10" y1="-10" x2="27" y2="-27"/><line x1="-10" y1="10" x2="-27" y2="27"/>
+    </g>
+    <!-- chain links -->
+    <g fill="none" stroke="#c9b7a2" stroke-width="4">
+      <ellipse cx="-58" cy="46" rx="11" ry="6" transform="rotate(-35 -58 46)"/>
+      <ellipse cx="-42" cy="58" rx="11" ry="6" transform="rotate(55 -42 58)"/>
+      <ellipse cx="-24" cy="66" rx="11" ry="6" transform="rotate(-15 -24 66)"/>
+      <ellipse cx="-6" cy="70" rx="11" ry="6" transform="rotate(75 -6 70)"/>
+      <ellipse cx="12" cy="70" rx="11" ry="6" transform="rotate(5 12 70)"/>
+    </g>
+  </g>
+
+  <!-- text -->
+  <text x="230" y="150" font-family="'Cinzel','Trajan Pro','Georgia','Times New Roman',serif" font-size="64" font-weight="700" letter-spacing="4" fill="url(#title)">ZarathosRecomp</text>
+  <text x="234" y="196" font-family="'Georgia','Times New Roman',serif" font-size="24" font-style="italic" fill="#f0c9a0" opacity="0.9">Ghost Rider (2007) · PlayStation 2 → Native PC</text>
+  <text x="234" y="236" font-family="'Consolas','Courier New',monospace" font-size="16" letter-spacing="2" fill="#e0552a">MIPS R5900 STATIC RECOMPILATION · RENDERWARE 3.7 · SLUS-21306</text>
+
+  <rect width="1200" height="360" fill="url(#scan)"/>
+  <rect x="1" y="1" width="1198" height="358" fill="none" stroke="#ff9a2e" stroke-opacity="0.35" stroke-width="2"/>
+</svg>
