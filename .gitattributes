@@ -17,9 +17,12 @@ patches/**/*.patch -text
 *.zip binary
 *.7z binary
 
-# Language bar: development tools and tests stay out; fix_jumptables.py ships with the installer
+# Language bar: development tools and tests stay out. What runs on the player's PC stays in: prepare.py and fix_jumptables.py
 tools/** -linguist-detectable
 re/scripts/** -linguist-detectable
 launcher/testes/** -linguist-detectable
 launcher/arte/** -linguist-detectable
+setup/build.py -linguist-detectable
+setup/package.py -linguist-detectable
+setup/relative.py -linguist-detectable
 tools/fix_jumptables.py linguist-detectable
