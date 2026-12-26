@@ -1,27 +1,24 @@
 ---
 name: Bug Report
-about: Report a crash, recompilation error, or runtime issue in ZarathosRecomp
+about: The game or the launcher did something wrong (Português também serve)
 title: "[Bug]: "
 labels: bug
 ---
 
-> **Reminder:** Do NOT attach game ISOs, ELF binaries, BIOS files, copyrighted assets, or generated C++ dumps.
+> **Do NOT attach** the ISO, files of the game, BIOS files, or anything from the `game` and `build` folders.
 
-### Game Build / Region
-- Region / Serial (e.g. `SLUS_213.06` NTSC-U or PAL):
-- ELF SHA-256 (optional):
+### What happened
+What you saw, and what you expected. A screenshot or a short video helps a lot.
 
-### Environment
-- OS:
-- Compiler / CMake:
-- `PS2Recomp` commit hash:
+### Where in the game
+Level and place, and whether it happens every time.
 
-### Description
-A clear description of the crash, missing syscall/stub, or graphical/audio bug.
+### Your setup
+- Zarathos Recomp version:
+- Installed with RecompLauncher, or on your own:
+- Windows version, processor and graphics card:
+- Resolution chosen in the settings (1x to 6x), full screen or window:
 
-### Steps to Reproduce
-1.
-2.
-
-### Logs / Output
-Paste relevant console/runtime log excerpts here (no proprietary files).
+### Logs
+Attach the newest folder inside `logs` as a zip (with RecompLauncher: the game's page, Open Logs).
+If the setup failed, attach `logs/prepare.log`.

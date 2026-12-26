@@ -16,6 +16,8 @@ Thank you for your interest in contributing to **ZarathosRecomp**! Because this 
 - Ghidra function boundaries, jump table fixes, and symbol maps (`.csv` / `.toml`) in `re/`.
 - `PS2Recomp` configuration files and instruction patches in `re/`.
 - Clean-room runtime stubs, HLE implementations, and game overrides in `runtime/`.
+- The launcher (`launcher/`), the setup that builds the game on the player's PC (`setup/`), and changes to PS2Recomp, as patches (`patches/`).
+- Playing past level 3 and reporting what happens, with the `logs` folder.
 - Reverse-engineering documentation and verified findings in `context/03-re-notes.md`.
 
 ## Commit & PR Guidelines

@@ -1,6 +1,6 @@
 # Guia de Setup do Ambiente (Windows)
 
-Este documento reúne o ambiente configurado e verificado neste PC para engenharia reversa e recompilação do **Ghost Rider (PS2)**.
+Este documento reúne o ambiente de engenharia reversa do **Ghost Rider (PS2)**. Para só compilar o jogo nada disto é preciso: basta o `setup/build.py`, que baixa o compilador e aplica os patches (ver o `AGENTS.md`, seção 3).
 
 ---
 
@@ -17,20 +17,20 @@ Este documento reúne o ambiente configurado e verificado neste PC para engenhar
 
 ## 2. Ghidra 12.2 + Extensão PS2 (Emotion Engine)
 
-- **Instalação:** `C:\Users\Johnatan\tools\ghidra\ghidra_12.2_PUBLIC`
-  - `GHIDRA_INSTALL_DIR`: `C:\Users\Johnatan\tools\ghidra\ghidra_12.2_PUBLIC`
+- **Instalação:** `%USERPROFILE%\tools\ghidra\ghidra_12.2_PUBLIC`
+  - `GHIDRA_INSTALL_DIR`: `%USERPROFILE%\tools\ghidra\ghidra_12.2_PUBLIC`
 - **Extensão PS2 instalada:** `ghidra-emotionengine-reloaded` (`v2.1.39` para Ghidra 12.2) em:
-  - `C:\Users\Johnatan\tools\ghidra\ghidra_12.2_PUBLIC\Ghidra\Extensions\`
+  - `%USERPROFILE%\tools\ghidra\ghidra_12.2_PUBLIC\Ghidra\Extensions\`
 - **Como abrir o Ghidra (GUI):**
   ```powershell
-  & "C:\Users\Johnatan\tools\ghidra\ghidra_12.2_PUBLIC\ghidraRun.bat"
+  & "%USERPROFILE%\tools\ghidra\ghidra_12.2_PUBLIC\ghidraRun.bat"
   ```
 
 ---
 
 ## 3. REA (Reverse Engineer Anything — `rea-agents@6.9.0`)
 
-- **Status:** Registrado como servidor MCP no Antigravity (`C:\Users\Johnatan\.gemini\config\mcp_config.json`) + skill `reverse-engineer-anything` instalada.
+- **Status:** Registrado como servidor MCP no Antigravity (`%USERPROFILE%\.gemini\config\mcp_config.json`) + skill `reverse-engineer-anything` instalada.
 - **Provider verificado:** `ghidra` (`12.2`, `decompile.exe` x86_64, `JDK 25.0.5`) — `healthy: true`.
 - **Importante:** Reinicie/recarregue o cliente Antigravity (ou abra a pasta do projeto como workspace) para que a nova conexão MCP do REA fique ativa nas ferramentas do agente.
 - **Comando de diagnóstico:**

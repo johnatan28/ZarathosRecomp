@@ -19,7 +19,7 @@ Read the persistent project docs in `context/` before making architectural chang
 
 - `context/00-project-context.md` — target platform (`PS2` MIPS R5900), stack (`Ghidra 12.2` + `ghidra-emotionengine-reloaded` + `PS2Recomp`), clean-room principles.
 - `context/01-roadmap.md` — phase-by-phase milestone tracker.
-- `context/02-environment-setup.md` — local toolchain paths and prerequisites (Windows).
+- `context/02-environment-setup.md` — the reverse engineering environment (Ghidra, REA) on Windows.
 - `context/03-re-notes.md` — verified ELF metadata (`SLUS_213.06`, `entry = 0x0025B718`, `gp = 0x005B7E70`), section map, RenderWare 3.7 + Bink middleware inventory, and Phase 4 bring-up findings.
 
 ### Repository Layout
@@ -31,29 +31,32 @@ Read the persistent project docs in `context/` before making architectural chang
 - `re/scripts/fill_csv_gaps.py` — ensures 100% `.text` coverage and splits swallowed `.data`/`.rodata`/`.sdata` code-pointer boundaries.
 - `runtime/src/main.cpp` — native `ZarathosRecomp` runner entry point.
 - `runtime/src/ghostrider_overrides.cpp` — `PS2_REGISTER_GAME_OVERRIDE` module for `SLUS_213.06` runtime hooks and bring-up diagnostics.
-- `CMakeLists.txt` — builds `ZarathosRecomp.exe` using Unity Build + PCH + prebuilt `tools/PS2Recomp/b` Release libraries.
+- `runtime/src/loading_overlay.cpp`, `movie_sound.cpp`, `native_inflate.cpp` — loading animation, movie sound, native zlib.
+- `launcher/` — `ZarathosLauncher.exe`: settings, copy from the ISO, building the game on the player's PC, RecompLauncher's `--prepare`/`--play`. It has no game code. Comments are in Portuguese.
+- `patches/ps2recomp/` — our changes to PS2Recomp, as a series over upstream commit `e563698` (see its `README.md`). `tools/PS2Recomp/` itself is never committed.
+- `setup/build.py` — builds everything from source and makes the release zip. `setup/package.py` chooses what goes in it and refuses a package with any piece of the game. `setup/prepare.py` is the step that runs on the player's PC.
+- `recomplauncher.json` — how RecompLauncher installs, sets up and starts the game.
+- `CMakeLists.txt` — builds `ZarathosRecomp.exe` (Unity Build + PCH) and the launcher.
 
 ---
 
 ## 3. Standard Development Workflows
 
-### Fast Runtime / Override Iteration (~10–15 seconds)
-When editing only `runtime/src/ghostrider_overrides.cpp` or `runtime/src/main.cpp`:
+### Building
+With Git, CMake, Ninja and Python 3.11+ in `PATH`, and `SLUS_213.06` from your own disc in `game/`:
 ```powershell
-cmake --build build --config Release --parallel
+python setup/build.py --version 0.1.0 --no-zip
 ```
+It downloads the compiler, applies the patches, generates the C++ and builds. What is already done is not done again, so after editing `runtime/src/` or `launcher/` the same command rebuilds only that. The first build takes several minutes. The game is `build/game/ZarathosRecomp.exe`; the package, in `dist/`, is what players get.
 
-### Updating Function Map & Recompiling Guest C++
-When updating `re/ghostrider_ghidra_functions.csv` or `re/ghostrider.toml`:
-```powershell
-python re/scripts/fill_csv_gaps.py
-.\tools\PS2Recomp\b\ps2xRecomp\Release\ps2_recomp.exe re\ghostrider.toml
-cmake -S . -B build -DGHOSTCOMP_FAST_ITERATION=ON
-cmake --build build --config Release --parallel
-```
+### Updating the function map
+After editing `re/ghostrider_ghidra_functions.csv` or `re/ghostrider.toml`, run `python re/scripts/fill_csv_gaps.py`, delete `generated/` and `generated_fixes/`, and build again.
 
-- Keep `-DGHOSTCOMP_FAST_ITERATION=ON` during Phase 4 bring-up (`/Od` on generated units while preserving `/MD` ABI compatibility with Release `ps2_runtime.lib`, cutting full rebuilds from ~35 min to ~5 min).
-- Set `-DGHOSTCOMP_FAST_ITERATION=OFF` for full `/O2` optimized Release builds.
+### Changing PS2Recomp
+Edit `tools/PS2Recomp/` and rebuild. To publish the change, regenerate `0002-zarathos-runtime.patch` as the difference between `e563698` with `0001` applied and your tree, and check that the series applied to a clean checkout gives the same tree. `0001` is DedoMole's work: leave it as it is.
+
+### Performance and accuracy claims
+Say what was measured, on what hardware and how many times. A change to the renderer or the VU must give the same image or say what changes.
 
 ### Verifying Clean-Room Git Status Before Committing
 Always verify `git status --short -uall` shows **zero** files under `game/`, `generated/`, `build/`, `ghidra_project/`, or `tools/PS2Recomp/` before committing or pushing.

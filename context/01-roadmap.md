@@ -35,10 +35,23 @@ Checklist vivo do projeto. Atualize conforme cada marco for concluído.
 - [x] Isolar o pool `guestMalloc` do `ps2xRuntime` em RDRAM alta (`0x01D00000`–`0x01EF0000`) para evitar colisão com o heap interno do jogo (`0x00604F70+`) durante `sceGsResetGraph`.
 - [x] Carregar e executar todos os **9 módulos IOP `.IRX` originais** (`SIO2MAN`, `DBCMAN`, `SIO2D`, `PADMAN`, `LIBSD`, `SDRDRV`, `RTFSSIOP`, `RWA`, `MC2_D`) + alcançar a **primeira renderização real em tela cheia `640x448`** via GS/DMA/GIF!
 - [x] Implementar HLE de handshake e DMA do **RenderWare Audio (`RWA.IRX`)** em `runtime/src/ghostrider_overrides.cpp` (`0x36B870`, `0x36BC20`, `0x36BFB0`, `0x399F00`) — superando a espera de 600 VSyncs, carregando bancos de áudio + `MC2_D.IRX` + assets de `GR.ARC` e entrando no loop contínuo de renderização *double-buffered* (`dma=6.326`, `gif=46`, `0` crashes)!
-- [ ] Testar navegação interativa no frontend/menu principal, vídeos Bink (`.BIK`), carregamento de fase 3D e áudio real.
+- [x] Menus, vídeos Bink com som, carregamento de fase e áudio real.
 
 ## Fase 5 — Subsistemas e Jogabilidade
-- [ ] Entrada/controles (mapeamento DualShock 2 via SDL).
-- [ ] Pipeline gráfico (DMA/GIF/GS e microprogramas VU — integração com o backend gráfico do runtime).
-- [ ] Áudio (IOP/SPU2/ADPCM).
-- [ ] Testes funcionais: menus → carregamento de fase → gameplay → estabilidade e performance.
+- [x] Entrada/controles: teclado, mouse e controle, com mapa configurável no launcher.
+- [x] Pipeline gráfico na placa de vídeo (OpenGL 3.3), de 1x a 6x, com os microprogramas da VU1 no microVU.
+- [x] Áudio (IOP/SPU2/ADPCM), com som nos vídeos e um modo melhorado opcional.
+- [x] Memory card: carregar e salvar.
+- [x] Fases 1 e 2 completas à mão, a 60 fps.
+- [ ] Jogar o resto do jogo até o fim. Da fase 3, só uma parte foi jogada.
+- [ ] Em 5x e 6x, tirar as quedas das lutas mais pesadas (o limite é a placa de vídeo).
+- [ ] Barras pretas da abertura da fase 3, que faltam na primeira carga do save.
+- [ ] Versão europeia (SLES-54317): há um começo, no patch `0001` e em `ghostrider_overrides_sles54317.cpp`.
+
+## Fase 6 — Distribuição
+- [x] Launcher próprio (`launcher/`), em seis idiomas.
+- [x] O jogo é montado no PC do jogador, a partir do disco dele (`setup/prepare.py`): o pacote não leva código nem arquivos do jogo.
+- [x] Manifesto do RecompLauncher (`recomplauncher.json`), com configuração fácil a partir da ISO.
+- [x] Primeiro release, v0.1.0.
+- [ ] Listagem no catálogo do RecompLauncher.
+- [ ] Ler CHD.
