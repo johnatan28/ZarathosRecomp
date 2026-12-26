@@ -1,0 +1,64 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Op;src:url(../fontes/Bangers-Regular.ttf)}
+@font-face{font-family:Lg;src:url(../fontes/MetalMania-Regular.ttf)}
+@font-face{font-family:Tx;font-weight:500;src:url(../fontes/SairaCondensed-Medium.ttf)}
+@font-face{font-family:Tx;font-weight:600;src:url(../fontes/SairaCondensed-SemiBold.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#100602;position:relative;font-family:Tx;font-weight:500;color:#d9d2c6}
+#bg{position:absolute;inset:0;background:url(cena.png)}
+body.v #bg{filter:brightness(.42) saturate(.85) blur(1.5px)}
+svg{position:absolute;inset:0}
+.op{font-family:Op}
+</style><body><div id=bg></div><svg id=s width=1920 height=1080 viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+(async()=>{await Promise.all(['24px Op','24px Lg','500 24px Tx','600 24px Tx'].map(f=>document.fonts.load(f,'Aã')));
+const Q=new URLSearchParams(location.search),T=Q.get('t')||'main';if(T!='main')document.body.className='v';
+const S=document.getElementById('s');let h=`<defs>
+<linearGradient id=gold x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#fff0b4"/><stop offset=.18 stop-color="#e0b84a"/><stop offset=.5 stop-color="#8a5f14"/><stop offset=.72 stop-color="#cba132"/><stop offset=1 stop-color="#5d3c0a"/></linearGradient>
+<linearGradient id=steel x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#e3e7e8"/><stop offset=.2 stop-color="#878c8d"/><stop offset=.5 stop-color="#3d4143"/><stop offset=.75 stop-color="#878c8d"/><stop offset=1 stop-color="#2a2d2e"/></linearGradient>
+<linearGradient id=in x1=0 y1=0 x2=1 y2=0><stop offset=0 stop-color="#050302" stop-opacity=".94"/><stop offset=.75 stop-color="#0c0705" stop-opacity=".88"/><stop offset=1 stop-color="#1a0f09" stop-opacity=".82"/></linearGradient>
+<linearGradient id=insel x1=0 y1=0 x2=1 y2=0><stop offset=0 stop-color="#0b0502" stop-opacity=".94"/><stop offset=.55 stop-color="#33150a" stop-opacity=".92"/><stop offset=1 stop-color="#7a2a0c" stop-opacity=".9"/></linearGradient>
+<linearGradient id=tg x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#fff3c4"/><stop offset=.45 stop-color="#e2b440"/><stop offset=.55 stop-color="#a87420"/><stop offset=1 stop-color="#f0c860"/></linearGradient>
+<linearGradient id=ts x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#d4d8d8"/><stop offset=.48 stop-color="#8f9495"/><stop offset=.56 stop-color="#666b6c"/><stop offset=1 stop-color="#a5aaab"/></linearGradient>
+<linearGradient id=lg x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#fff6d8"/><stop offset=.35 stop-color="#fcc44e"/><stop offset=.68 stop-color="#e2511a"/><stop offset=1 stop-color="#8a1606"/></linearGradient>
+<filter id=gl x=-30% y=-80% width=160% height=260%><feGaussianBlur stdDeviation=16 /></filter>
+<filter id=sh x=-10% y=-40% width=120% height=190%><feDropShadow dx=3 dy=4 stdDeviation=2 flood-color="#000" flood-opacity=".9"/></filter></defs>`;
+const cv=document.createElement('canvas').getContext('2d'),W=(s,z,w=500)=>{cv.font=`${w} ${z}px Tx`;return cv.measureText(s).width+s.length*.5};
+const g='fill="none" stroke="#e2b440" stroke-width="2.6"',SYM={'x':(x,y)=>`<path d="M${x-6} ${y-6} l12 12 m0 -12 l-12 12" ${g}/>`,'o':(x,y)=>`<circle cx="${x}" cy="${y}" r="7" ${g}/>`,'t':(x,y)=>`<path d="M${x} ${y-8} l8 13 h-16z" ${g}/>`,'d':(x,y)=>`<path d="M${x-9} ${y} h18 m-9 -9 v18" ${g}/>`};
+const esc=s=>s.replace(/&/g,'&amp;');
+// barra que sai da borda esquerda, ponta cortada em diagonal; a escolhida tem o canto de cima puxado para fora
+function bar(y,w,H,sel){const x=-20,c=H*.62,tip=sel?H*.62:0;
+ const p=sel?`M${x} ${y} H${w-c*.2} L${w+tip} ${y-H*.26} L${w+c*.12} ${y+H*.42} L${w-c*.55} ${y+H} H${x}Z`:`M${x} ${y} H${w} L${w-c*.55} ${y+H} H${x}Z`;
+ return (sel?`<path d="${p}" fill="#ff6a1a" opacity=".55" filter="url(#gl)"/>`:'')+`<path d="${p}" fill="url(#${sel?'insel':'in'})" stroke="#000" stroke-width="10" stroke-opacity=".55" stroke-linejoin="round"/><path d="${p}" fill="none" stroke="url(#${sel?'gold':'steel'})" stroke-width="${sel?6:4.5}" stroke-linejoin="miter"/><path d="${p}" fill="none" stroke="#fff" stroke-opacity="${sel?.35:.18}" stroke-width="1" transform="translate(0,-2)"/>`}
+function tx(s,x,y,sz,f,a='start',sp=.09){return `<text x="0" y="0" transform="translate(${x},${y}) skewX(-12)" font-family="Op" font-size="${sz}" letter-spacing="${sz*sp}" text-anchor="${a}" fill="${f}" filter="url(#sh)">${esc(s)}</text>`}
+function t(s,x,y,sz,f='#d9d2c6',a='start',w=500){return `<text x="${x}" y="${y}" font-family="Tx" font-weight="${w}" font-size="${sz}" letter-spacing=".5" text-anchor="${a}" fill="${f}">${esc(s)}</text>`}
+// moldura de cima: placa do titulo e filete ate a direita
+function top_(title){const w=T=='main'?560:760;return `<rect width=1920 height=118 fill="#050201" opacity=".86"/><rect x="${w-20}" y="98" width="1960" height="4" fill="url(#gold)"/><rect x="${w-20}" y="102" width="1960" height="2" fill="#3a2406"/>
+ <path d="M-20 40 H${w-34} L${w} 74 L${w-26} 122 H-20Z" fill="#070302" stroke="#000" stroke-width="12" stroke-opacity=".6"/><path d="M-20 40 H${w-34} L${w} 74 L${w-26} 122 H-20Z" fill="#070302" stroke="url(#gold)" stroke-width="6"/>`+tx(title,120,100,52,'url(#tg)','start',.12)}
+function bottom(k){let o=`<path d="M0 978 H330 Q356 978 368 962 T408 946 H1920 V1080 H0Z" fill="#050201" opacity=".88"/><path d="M0 978 H330 Q356 978 368 962 T408 946 H1920" fill="none" stroke="url(#gold)" stroke-width="4"/>`,x=1812;
+ for(const [b,kb,l] of k.slice().reverse()){x-=W(l,30,600);o+=t(l,x,1031,30,'#e8e2d6','start',600);const kw=W(kb,24,600)+24;x-=kw+14;o+=`<rect x="${x}" y="1003" width="${kw}" height="36" rx="5" fill="#15100c" stroke="#878c8d" stroke-width="2"/>`+t(kb,x+kw/2,1030,24,'#c9cccc','middle',600);x-=30;o+=`<circle cx="${x}" cy="1021" r="17" fill="#15100c" stroke="#cba132" stroke-width="2.5"/>`+SYM[b](x,1021);x-=17+46}
+ return o+t('v28',60,1034,26,'#7d7468')}
+function logo(x,y,s,o=1){return `<g transform="translate(${x},${y}) scale(${s}) skewX(-10)" opacity="${o}"><text font-family="Lg" font-size="150" letter-spacing="10" text-anchor="middle" fill="#ff5a14" filter="url(#gl)" opacity=".8">ZARATHOS</text><text font-family="Lg" font-size="150" letter-spacing="10" text-anchor="middle" fill="url(#lg)" stroke="#1a0502" stroke-width="7" paint-order="stroke">ZARATHOS</text><text y="62" font-family="Op" font-size="44" letter-spacing="30" x="14" text-anchor="middle" fill="url(#ts)" stroke="#0a0402" stroke-width="5" paint-order="stroke">RECOMP</text></g>`}
+function links(x,y,n,hot,sc=.6){let o='';const st=61*sc;for(const par of [1,0])for(let i=par;i<n;i+=2){const f=(i<hot)?'_quente':'';o+=`<image href="elo_${par?'lado':'frente'}${f}.png" x="${x+i*st-48*sc}" y="${y-32*sc}" width="${96*sc}" height="${64*sc}"/>`}return o}
+if(T=='main'){
+ h+=top_('MENU PRINCIPAL')+logo(1490,196,1)
+ const it=['JOGAR','CONFIGURAR','SAIR'];it.forEach((s,i)=>{const y=330+i*112,sel=i==0;h+=bar(y,sel?720:660,80,sel)+tx(s,190,y+59,56,sel?'url(#tg)':'url(#ts)')})
+ h+=`<path d="M-20 742 H664 L632 902 H-20Z" fill="#050201" opacity=".82"/><path d="M-20 742 H664 L632 902 H-20Z" fill="none" stroke="url(#steel)" stroke-width="2.5"/>`+t('CONFIGURADO',120,784,24,'#cba132','start',600)+t('4x  ·  2560 × 1792  ·  tela cheia',120,826,36,'#f0ebe0','start',600)+t('16:9 ligado  ·  texturas HD ligadas  ·  monitor 2',120,864,27,'#a69d90')
+ h+=bottom([['x','ENTER','Escolher'],['o','ESC','Sair']])
+}else{
+ h+=top_('CONFIGURAR  ·  VÍDEO')+logo(1650,66,.33)
+ const tabs=['VÍDEO','CONTROLES','JOGO'];let x=120;tabs.forEach((s,i)=>{const w=s.length*22+90;h+=`<path d="M${x} 160 H${x+w} L${x+w-26} 212 H${x-26}Z" fill="${i?'#0a0604':'#3a1809'}" fill-opacity=".9" stroke="url(#${i?'steel':'gold'})" stroke-width="${i?2.5:4}"/>`+tx(s,x+w/2-10,199,34,i?'url(#ts)':'url(#tg)','middle');x+=w+18})
+ const rows=[['RESOLUÇÃO INTERNA','4x','2560 × 1792'],['TELA','CHEIA','F11 no jogo'],['MONITOR','2','2560 × 1440'],['TELA 16:9','LIGADA',''],['TEXTURAS HD','LIGADAS','5.056 texturas'],['PASTA DAS TEXTURAS','','D:\\Jogos\\GhostRider\\texturas']];
+ rows.forEach((r,i)=>{const y=252+i*104,sel=i==0;h+=bar(y,sel?1130:1080,76,sel)+tx(r[0],120,y+53,42,sel?'url(#tg)':'url(#ts)');
+  if(r[1]){const cx=700;h+=tx(r[1],cx,y+54,44,sel?'url(#tg)':'#e8e2d6','middle',.06);const a=sel?'#e2b440':'#878c8d';h+=`<path d="M${cx-128} ${y+38} l20 -14 v28z M${cx+128} ${y+38} l-20 -14 v28z" fill="${a}"/>`}
+  if(r[2])h+=t(r[2],sel?1062:1030,y+48,26,sel?'#f0dca8':'#a69d90','end')})
+ const X=1210,Y=252,Wd=610,Hh=596;
+ h+=`<path d="M${X+22} ${Y} H${X+Wd-22} L${X+Wd} ${Y+22} V${Y+Hh-22} L${X+Wd-22} ${Y+Hh} H${X+22} L${X} ${Y+Hh-22} V${Y+22}Z" fill="#070302" fill-opacity=".9" stroke="#000" stroke-width="10" stroke-opacity=".5"/><path d="M${X+22} ${Y} H${X+Wd-22} L${X+Wd} ${Y+22} V${Y+Hh-22} L${X+Wd-22} ${Y+Hh} H${X+22} L${X} ${Y+Hh-22} V${Y+22}Z" fill="none" stroke="url(#gold)" stroke-width="4"/>`
+ h+=tx('RESOLUÇÃO INTERNA',X+44,Y+66,38,'url(#tg)')
+ const L=['Quantas vezes a imagem do PS2 é ampliada antes','de ir para a tela. Quanto maior, mais nítido e mais','trabalho para a placa de vídeo.'];L.forEach((s,i)=>h+=t(s,X+44,Y+118+i*36,28,'#d9d2c6'))
+ const R=[['1x','640 × 448','igual ao PS2'],['2x','1280 × 896',''],['3x','1920 × 1344','para tela 1080p'],['4x','2560 × 1792','para tela 1440p'],['5x','3200 × 2240',''],['6x','3840 × 2688','para tela 4K']];
+ R.forEach((r,i)=>{const y=Y+262+i*38,s=i==3;if(s)h+=`<path d="M${X+30} ${y-29} H${X+Wd-30} L${X+Wd-42} ${y+9} H${X+30}Z" fill="#5a210b" fill-opacity=".85" stroke="#cba132" stroke-width="1.5"/>`;h+=t(r[0],X+52,y,29,s?'#ffe7a6':'#a69d90','start',600)+t(r[1],X+116,y,29,s?'#ffe7a6':'#a69d90')+t(r[2],X+Wd-56,y,26,s?'#ffe7a6':'#7d7468','end')})
+ h+=t('PESO NA PLACA DE VÍDEO',X+44,Y+520,23,'#cba132','start',600)+links(X+66,Y+558,17,8,.5)
+ h+=bottom([['d','SETAS','Mudar'],['t','R','Voltar ao padrão'],['o','ESC','Salvar e voltar']])
+}
+S.innerHTML=h;document.title='ok'})();
+</script>

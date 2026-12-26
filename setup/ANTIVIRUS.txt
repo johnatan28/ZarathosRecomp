@@ -1,0 +1,63 @@
+IF WINDOWS OR YOUR ANTIVIRUS COMPLAINS ABOUT ZARATHOS RECOMP
+Em portugues: mais abaixo.
+
+=== ENGLISH ===
+
+WHY IT HAPPENS
+ZarathosLauncher.exe is new, has no paid code-signing certificate and few people have downloaded it. Windows
+SmartScreen and many antivirus programs warn about anything like that. It also does something unusual for a game: the
+first time, it builds the game from your own disc, on your PC, with the tools that come in this package:
+
+  runtime\python\python.exe               runs the steps
+  runtime\recompiler\ps2_recomp.exe       translates the code from your disc
+  runtime\toolchain\bin\*.exe             the compiler (clang, ld.lld)
+  build\ZarathosRecomp.exe                the game it made (with RecompLauncher, recompdata\build)
+
+They only write in this folder (with RecompLauncher, in recompdata), and nothing is downloaded.
+
+"WINDOWS PROTECTED YOUR PC"
+Click "More info" and then "Run anyway". It asks once per file. To avoid it for the whole package: before extracting,
+right-click the .zip, Properties, tick "Unblock", OK.
+
+A FILE WAS BLOCKED OR REMOVED
+1. See which file the antivirus names, and check that it is one of the files above.
+2. Compare the SHA-256 of the .zip with the one on the release page. In PowerShell: Get-FileHash <file>.zip
+   If it is different, delete it and download again from https://github.com/johnatan28/ZarathosRecomp/releases
+3. If it is the same and you decide to trust it, restore the file in the antivirus's quarantine, allow it, and choose
+   PLAY again (in RecompLauncher, run the setup again).
+
+THE BUILD IS VERY SLOW OR STOPS
+An antivirus that scans every new file can slow it down a lot. The record is in logs\prepare.log.
+
+Everything here is made from public source code: https://github.com/johnatan28/ZarathosRecomp
+
+
+=== PORTUGUES ===
+
+POR QUE ACONTECE
+O ZarathosLauncher.exe e novo, nao tem certificado pago de assinatura e pouca gente baixou. O SmartScreen do Windows e
+muitos antivirus avisam sobre qualquer coisa assim. Ele tambem faz algo incomum para um jogo: na primeira vez, monta o
+jogo no seu PC, a partir do seu disco, com as ferramentas deste pacote:
+
+  runtime\python\python.exe               executa as etapas
+  runtime\recompiler\ps2_recomp.exe       traduz o codigo do seu disco
+  runtime\toolchain\bin\*.exe             o compilador (clang, ld.lld)
+  build\ZarathosRecomp.exe                o jogo montado (no RecompLauncher, recompdata\build)
+
+Eles so gravam nesta pasta (no RecompLauncher, em recompdata), e nada e baixado.
+
+"O WINDOWS PROTEGEU O COMPUTADOR"
+Clique em "Mais informacoes" e depois em "Executar assim mesmo". Ele pergunta uma vez por arquivo. Para evitar no pacote
+inteiro: antes de extrair, clique com o botao direito no .zip, Propriedades, marque "Desbloquear", OK.
+
+UM ARQUIVO FOI BLOQUEADO OU REMOVIDO
+1. Veja que arquivo o antivirus cita e confira se e um dos que estao acima.
+2. Compare o SHA-256 do .zip com o da pagina do release. No PowerShell: Get-FileHash <arquivo>.zip
+   Se for diferente, apague e baixe de novo em https://github.com/johnatan28/ZarathosRecomp/releases
+3. Se for igual e voce decidir confiar, restaure o arquivo na quarentena do antivirus, permita-o e escolha JOGAR de novo
+   (no RecompLauncher, refaca a configuracao).
+
+A MONTAGEM ESTA MUITO LENTA OU PARA
+Um antivirus que examina cada arquivo novo pode atrasar bastante. O registro fica em logs\prepare.log.
+
+Tudo aqui e feito de codigo-fonte publico: https://github.com/johnatan28/ZarathosRecomp

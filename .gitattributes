@@ -6,9 +6,20 @@
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
 
+# Patches are applied byte by byte
+patches/**/*.patch -text
+
 # Binary files
 *.png binary
 *.jpg binary
 *.ico binary
+*.ttf binary
 *.zip binary
 *.7z binary
+
+# Language bar: development tools and tests stay out; fix_jumptables.py ships with the installer
+tools/** -linguist-detectable
+re/scripts/** -linguist-detectable
+launcher/testes/** -linguist-detectable
+launcher/arte/** -linguist-detectable
+tools/fix_jumptables.py linguist-detectable

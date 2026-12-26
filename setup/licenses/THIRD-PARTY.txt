@@ -1,0 +1,39 @@
+PROGRAMS AND LIBRARIES THAT COME WITH ZARATHOS RECOMP
+
+Zarathos Recomp is GPL-3.0 (LICENSE.txt, at the top of the package). Its source code, with the script that builds this
+package (setup/build.py), is at https://github.com/johnatan28/ZarathosRecomp, in the tag with the number of this version.
+The other files of this folder are the licenses of what is listed here.
+
+In runtime\sdk\lib, which becomes part of the game built on your PC
+  PS2Recomp, commit e563698   GPL-3.0           https://github.com/ran-j/PS2Recomp, changed by the patches in patches/ps2recomp
+  microVU, from PCSX2         GPL-3.0 or later  https://github.com/PCSX2/pcsx2, inside patches/ps2recomp/0002-zarathos-runtime.patch
+  raylib 5.5                  zlib              https://github.com/raysan5/raylib (raylib.txt); it includes GLFW (glfw.txt)
+  Dear ImGui 1.92.7           MIT               https://github.com/ocornut/imgui (imgui.txt)
+  rlImGui                     zlib              https://github.com/raylib-extras/rlImGui (rlimgui.txt)
+  xxHash                      BSD-2-Clause      https://github.com/Cyan4973/xxHash (xxhash.txt)
+  inffast, from zlib 1.2.3    zlib              https://zlib.net (zlib.txt)
+
+In runtime\recompiler\ps2_recomp.exe
+  PS2Recomp, as above         GPL-3.0
+  ELFIO 3.12                  MIT               https://github.com/serge1/ELFIO (elfio.txt)
+  toml11 4.4.0                MIT               https://github.com/ToruNiina/toml11 (toml11.txt)
+  {fmt} 12.1.0                MIT               https://github.com/fmtlib/fmt (fmt.txt)
+  Rabbitizer 1.14.3           MIT               https://github.com/Decompollaborate/rabbitizer (rabbitizer.txt)
+  libdwarf 2.2.0              LGPL-2.1          https://github.com/davea42/libdwarf-code (libdwarf.txt)
+
+The DLLs next to ZarathosLauncher.exe: FFmpeg n7.1, the LGPL build n7.1-241205 made by
+https://github.com/System233/ffmpeg-msvc-prebuilt, not changed. You can replace them with your own build.
+  avcodec, avutil, swresample, swscale   LGPL-2.1 or later   https://github.com/FFmpeg/FFmpeg/tree/n7.1 (ffmpeg-LGPL-2.1.txt)
+  brotlicommon, brotlidec, brotlienc     MIT                 https://github.com/google/brotli (brotli.txt)
+  jxl, jxl_cms, jxl_threads              BSD-3-Clause        https://github.com/libjxl/libjxl (libjxl.txt), with Highway
+                                                             (highway.txt) and Little CMS (lcms2.txt)
+  libwebp, libwebpmux, libsharpyuv       BSD-3-Clause        https://github.com/webmproject/libwebp (libwebp.txt)
+  zlib1                                  zlib                https://github.com/madler/zlib (zlib.txt)
+
+Tools, not changed, only with fewer files
+  runtime\toolchain           llvm-mingw 20261202, Apache-2.0 with LLVM exceptions and others
+                              https://github.com/mstorsjo/llvm-mingw (llvm-mingw.txt)
+  runtime\python              Python 3.14.7, PSF license, https://www.python.org (python.txt)
+
+Fonts inside ZarathosLauncher.exe
+  Bangers, Metal Mania, Saira Condensed   SIL Open Font License 1.1 (font-*-OFL.txt)

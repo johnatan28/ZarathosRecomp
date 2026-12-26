@@ -1,5 +1,27 @@
 # PS2Recomp patches (runtime, IOP and recompiler)
 
+This folder is a series, applied in order over `ran-j/PS2Recomp` at commit `e563698`. `setup/build.py` does it by itself.
+
+| Patch | Who | What |
+|---|---|---|
+| `0001-ghost-rider-runtime.patch` | [DedoMole](https://github.com/DedoMole) | The runtime, IOP and recompiler of the PAL port. The rest of this page is about it |
+| `0002-zarathos-runtime.patch` | [johnatan28](https://github.com/johnatan28) | What the NTSC-U release has on top of it, and what it does in another way |
+
+**What `0002` brings:**
+- **Graphics on the GPU** (`gs_gpu_backend.cpp`, OpenGL 3.3): 1x to 6x internal resolution, PCSX2 texture packs (`gs_texture_pack.*`, `gs/hd/`), full screen with F11.
+- **VU1 on microVU**, the recompiler of [PCSX2](https://github.com/PCSX2/pcsx2) (GPL-3.0 or later), in `ps2xRuntime/src/lib/vu/microvu`.
+- **SPU2 sound** (`iop_spu2*.cpp`, `ps2_spu_output.*`): 48 voices, envelopes and reverb, with an optional mode that keeps the music in stereo.
+- **Loading:** the EE clock no longer sleeps while every thread waits for the disc.
+- **Fixes:** `UNPACK` V2 formats fill Z and W, the console clock is in Japan time as games expect, scheduler lifetime bugs.
+- **Tests** for all of that in `ps2xTest` and `ps2xIOP/tests`.
+- The stub `vu1_gen.inl` is gone: without that file the runtime builds with no generated blocks.
+
+To use only the PAL port's runtime, apply `0001` alone.
+
+---
+
+## 0001: the PAL port's runtime
+
 Changes to [PS2Recomp](https://github.com/ran-j/PS2Recomp) made in an independent port of the **PAL `SLES-543.17`**
 release, which plays the first level, combat included. Almost everything is generic: it applies to any build of the
 game, and to other games. The technical notes, with causes and addresses, are in `context/04-pal-sles54317-notes.md`.

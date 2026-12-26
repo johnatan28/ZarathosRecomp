@@ -1,0 +1,1 @@
+1 24 "ghostcomp.manifest" // CREATEPROCESS_MANIFEST_RESOURCE_ID, RT_MANIFEST. MSVC merges the .manifest by itself.

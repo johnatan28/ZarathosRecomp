@@ -117,9 +117,15 @@ def main() -> int:
     def emit_gap(gap_start: int, gap_end: int) -> None:
         nonlocal added_funcs
         va = gap_start
-        while va + 8 <= gap_end:
-            while va < gap_end and read_word(data, va) == 0:
+        while va + 4 <= gap_end:
+            while va < gap_end and read_word(data, va) == 0 and va not in data_ptrs:
                 va += 4
+            if va + 4 <= gap_end and va + 8 > gap_end and va in data_ptrs:
+                # 4-byte entry referenced from data (vtable/callback) that falls through into the
+                # next function, e.g. C++ this-adjust thunks: 0x1FB930 `addiu a2,a0,0x60` -> 0x1FB934.
+                final.append((f"FUN_{va:08x}", va, gap_end, gap_end - va))
+                added_funcs += 1
+                break
             if va + 8 > gap_end:
                 break
 

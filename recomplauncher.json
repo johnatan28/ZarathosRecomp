@@ -1,0 +1,135 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Zarathos Recomp",
+  "repo": "johnatan28/ZarathosRecomp",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your disc image (.iso) of Ghost Rider for PS2, USA release, serial SLUS-21306.",
+      "help": "The European release (SLES-54317) doesn't work.",
+      "formats": [{ "type": "file", "extensions": ["iso"] }],
+      "check": { "iso9660": "SLUS_213.06", "ids": ["SLUS-21306"] }
+    }
+  ],
+  "prepare": {
+    "program": ["ZarathosLauncher.exe"],
+    "args": ["--prepare", "--game={input:game}", "--data", "{data}"],
+    "label": "Building the game on your PC from your own disc",
+    "done": ["{data}/game/SLUS_213.06", "{data}/game/GR.ARC", "{data}/build/prepared.json"],
+    "keeps_copy": true
+  },
+  "start": {
+    "program": ["ZarathosLauncher.exe"],
+    "args": ["--play", "--data", "{data}"],
+    "opens": "game"
+  },
+  "config": [{ "format": "ini", "file": [{ "path": "{data}/launcher.ini" }] }],
+  "settings": [
+    {
+      "id": "resolution",
+      "label": "Resolution",
+      "help": "What the game draws at. Lower it if fights are slow.",
+      "group": "Video",
+      "choices": [
+        { "label": "1x (PS2)", "set": { "resolucao": "1" } },
+        { "label": "2x", "set": { "resolucao": "2" } },
+        { "label": "3x (1080p)", "set": { "resolucao": "3" } },
+        { "label": "4x (1440p)", "set": { "resolucao": "4" } },
+        { "label": "5x", "set": { "resolucao": "5" } },
+        { "label": "6x (4K)", "set": { "resolucao": "6" } }
+      ],
+      "defaults": { "resolucao": "4" }
+    },
+    {
+      "id": "fullscreen",
+      "label": "Full Screen",
+      "help": "F11 switches during the game.",
+      "group": "Video",
+      "choices": [
+        { "label": "On", "set": { "tela_cheia": "1" } },
+        { "label": "Off", "set": { "tela_cheia": "0" } }
+      ],
+      "defaults": { "tela_cheia": "1" }
+    },
+    {
+      "id": "widescreen",
+      "label": "16:9 Widescreen",
+      "help": "The game's own widescreen mode. Off is 4:3.",
+      "group": "Video",
+      "choices": [
+        { "label": "On", "set": { "tela_16x9": "1" } },
+        { "label": "Off", "set": { "tela_16x9": "0" } }
+      ],
+      "defaults": { "tela_16x9": "1" }
+    },
+    {
+      "id": "textures",
+      "label": "HD Textures",
+      "help": "Uses a PCSX2 texture pack, if you put its .dds files in the textures folder.",
+      "group": "Video",
+      "choices": [
+        { "label": "On", "set": { "texturas_hd": "1" } },
+        { "label": "Off", "set": { "texturas_hd": "0" } }
+      ],
+      "defaults": { "texturas_hd": "1" }
+    },
+    {
+      "id": "volume",
+      "label": "Volume",
+      "group": "Sound",
+      "slider": { "key": "volume", "min": 0, "max": 100, "step": 5, "format": "%g" },
+      "defaults": { "volume": "100" }
+    },
+    {
+      "id": "sound",
+      "label": "Improved Sound",
+      "help": "Stereo music and clearer sound. Off sounds just like the PS2.",
+      "group": "Sound",
+      "choices": [
+        { "label": "Off", "set": { "som_melhorado": "0" } },
+        { "label": "On", "set": { "som_melhorado": "1" } }
+      ],
+      "defaults": { "som_melhorado": "0" }
+    },
+    {
+      "id": "language",
+      "label": "Game Language",
+      "help": "Text, voices and movies.",
+      "group": "Game",
+      "choices": [
+        { "label": "English", "set": { "idioma_do_jogo": "0" } },
+        { "label": "Français", "set": { "idioma_do_jogo": "1" } },
+        { "label": "Italiano", "set": { "idioma_do_jogo": "2" } },
+        { "label": "Deutsch", "set": { "idioma_do_jogo": "3" } },
+        { "label": "Español", "set": { "idioma_do_jogo": "4" } }
+      ],
+      "defaults": { "idioma_do_jogo": "0" }
+    },
+    {
+      "id": "play",
+      "label": "Play Opens",
+      "help": "The Zarathos launcher is where you change the controls and the memory card.",
+      "group": "Game",
+      "in": "args",
+      "choices": [
+        { "label": "The game", "args": [] },
+        { "label": "Zarathos launcher", "args": ["--window"] }
+      ]
+    }
+  ],
+  "saves": ["{data}/save", "{data}/launcher.ini"],
+  "folders": {
+    "game": [{ "path": "{data}/game" }],
+    "logs": [{ "path": "{data}/logs" }],
+    "textures": [{ "path": "{data}/texturas" }]
+  },
+  "actions": [
+    { "id": "textures", "label": "Open HD Textures Folder", "open": "textures" },
+    { "id": "logs", "label": "Open Logs", "open": "logs" }
+  ],
+  "system": {
+    "windows": { "version": "10", "graphics": { "opengl": "3.3" } }
+  }
+}

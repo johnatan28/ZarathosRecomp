@@ -27,7 +27,18 @@ if(NOT EXISTS "${GHOSTCOMP_GENERATED_DIR}/register_functions.cpp")
         "  ps2_recomp re/ghostrider.toml")
 endif()
 
-if(NOT EXISTS "${GHOSTCOMP_PS2RECOMP_BUILD_DIR}/ps2xRuntime/Release/ps2_runtime.lib" AND WIN32)
+# Where the prebuilt toolkit libraries are: Visual Studio (multi-config) or Ninja + MinGW (setup/build.py).
+if(MINGW)
+    set(GHOSTCOMP_RUNTIME_LIB "${GHOSTCOMP_PS2RECOMP_BUILD_DIR}/ps2xRuntime/libps2_runtime.a")
+    set(GHOSTCOMP_IOP_LIB "${GHOSTCOMP_PS2RECOMP_BUILD_DIR}/ps2xIOP/libps2_iop.a")
+    set(GHOSTCOMP_RAYLIB_LIB "${GHOSTCOMP_PS2RECOMP_BUILD_DIR}/_deps/raylib-build/raylib/libraylib.a")
+else()
+    set(GHOSTCOMP_RUNTIME_LIB "${GHOSTCOMP_PS2RECOMP_BUILD_DIR}/ps2xRuntime/Release/ps2_runtime.lib")
+    set(GHOSTCOMP_IOP_LIB "${GHOSTCOMP_PS2RECOMP_BUILD_DIR}/ps2xIOP/Release/ps2_iop.lib")
+    set(GHOSTCOMP_RAYLIB_LIB "${GHOSTCOMP_PS2RECOMP_BUILD_DIR}/_deps/raylib-build/raylib/Release/raylib.lib")
+endif()
+
+if(NOT EXISTS "${GHOSTCOMP_RUNTIME_LIB}" AND WIN32)
     message(FATAL_ERROR
         "Prebuilt PS2Recomp Release libraries not found under '${GHOSTCOMP_PS2RECOMP_BUILD_DIR}'.\n"
         "Build PS2Recomp in Release mode first.")
@@ -39,12 +50,25 @@ file(GLOB GHOSTCOMP_GENERATED_SOURCES CONFIGURE_DEPENDS
 
 add_executable(ghostcomp
     runtime/src/main.cpp
+    runtime/src/loading_overlay.cpp
+    runtime/src/movie_sound.cpp
+    runtime/src/native_inflate.cpp
+    runtime/src/selftest.cpp
     runtime/src/ghostrider_overrides.cpp
     runtime/src/ghostrider_overrides_sles54317.cpp
     ${GHOSTCOMP_GENERATED_SOURCES}
 )
 
 set_target_properties(ghostcomp PROPERTIES OUTPUT_NAME "ZarathosRecomp")
+
+# The manifest makes the program use UTF-8 paths (see the file).
+if(MINGW)
+    enable_language(RC)
+    target_sources(ghostcomp PRIVATE runtime/src/ghostcomp.rc)
+    set_source_files_properties(runtime/src/ghostcomp.rc PROPERTIES OBJECT_DEPENDS "${CMAKE_SOURCE_DIR}/runtime/src/ghostcomp.manifest")
+elseif(MSVC)
+    target_sources(ghostcomp PRIVATE runtime/src/ghostcomp.manifest)
+endif()
 
 target_include_directories(ghostcomp PRIVATE
     "${GHOSTCOMP_GENERATED_DIR}"
@@ -70,6 +94,10 @@ if(GHOSTCOMP_UNITY_BUILD)
     )
     set_source_files_properties(
         runtime/src/main.cpp
+        runtime/src/loading_overlay.cpp
+        runtime/src/movie_sound.cpp
+        runtime/src/native_inflate.cpp
+        runtime/src/selftest.cpp
         runtime/src/ghostrider_overrides.cpp
         runtime/src/ghostrider_overrides_sles54317.cpp
         "${GHOSTCOMP_GENERATED_DIR}/register_functions.cpp"
@@ -98,14 +126,26 @@ if(MSVC)
     endif()
     # Same workaround used by PS2Recomp's ps2EntryRunner for WinAPI vs raylib CloseWindow/ShowCursor clash
     target_link_options(ghostcomp PRIVATE "/FORCE:MULTIPLE")
+elseif(MINGW)
+    # -fno-strict-aliasing and -fwrapv: the generated code type-puns guest memory and wraps signed integers,
+    # and MSVC never optimizes on either. Same flags as tools/PS2Recomp/CMakeLists.txt.
+    target_compile_options(ghostcomp PRIVATE -msse4.1 -fno-strict-aliasing -fwrapv -w)
+    # Clang refuses a precompiled header built at another optimization level.
+    set_source_files_properties("${GHOSTCOMP_GENERATED_DIR}/register_functions.cpp" PROPERTIES
+        COMPILE_OPTIONS "-O0" SKIP_PRECOMPILE_HEADERS ON)
+    if(GHOSTCOMP_FAST_ITERATION)
+        target_compile_options(ghostcomp PRIVATE -O0)
+    endif()
+    # -static: no MinGW runtime DLLs to ship. The other flag is the MinGW form of /FORCE:MULTIPLE above.
+    target_link_options(ghostcomp PRIVATE -static "-Wl,--allow-multiple-definition")
 endif()
 
 set(PS2X_FFMPEG_BIN_DIR "${GHOSTCOMP_PS2RECOMP_BUILD_DIR}/ThirdParty/ffmpeg-prefix/src/ffmpeg_external/bin")
 
 target_link_libraries(ghostcomp PRIVATE
-    "${GHOSTCOMP_PS2RECOMP_BUILD_DIR}/ps2xRuntime/Release/ps2_runtime.lib"
-    "${GHOSTCOMP_PS2RECOMP_BUILD_DIR}/ps2xIOP/Release/ps2_iop.lib"
-    "${GHOSTCOMP_PS2RECOMP_BUILD_DIR}/_deps/raylib-build/raylib/Release/raylib.lib"
+    "${GHOSTCOMP_RUNTIME_LIB}"
+    "${GHOSTCOMP_IOP_LIB}"
+    "${GHOSTCOMP_RAYLIB_LIB}"
     "${PS2X_FFMPEG_BIN_DIR}/avcodec.lib"
     "${PS2X_FFMPEG_BIN_DIR}/avformat.lib"
     "${PS2X_FFMPEG_BIN_DIR}/avutil.lib"
@@ -131,6 +171,7 @@ if(WIN32)
         uuid
         comdlg32
         advapi32
+        dbghelp
     )
 
     if(EXISTS "${PS2X_FFMPEG_BIN_DIR}")
@@ -141,4 +182,9 @@ if(WIN32)
             COMMENT "Staging FFmpeg runtime DLLs next to ghostcomp.exe"
         )
     endif()
+endif()
+
+# ZarathosLauncher.exe: a separate program, without any game code.
+if(WIN32)
+    add_subdirectory(launcher)
 endif()

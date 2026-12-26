@@ -1,0 +1,18 @@
+# Build for Windows x64 with llvm-mingw, from Linux or Windows (https://github.com/mstorsjo/llvm-mingw).
+# LLVM_MINGW_ROOT (environment) points to the unpacked toolchain; setup/build.py downloads it and sets this.
+set(CMAKE_SYSTEM_NAME Windows)
+set(CMAKE_SYSTEM_PROCESSOR AMD64)
+if(NOT DEFINED ENV{LLVM_MINGW_ROOT})
+    message(FATAL_ERROR "Set LLVM_MINGW_ROOT to the llvm-mingw directory (setup/build.py does it).")
+endif()
+set(_root "$ENV{LLVM_MINGW_ROOT}")
+if(CMAKE_HOST_WIN32)
+    set(_exe ".exe")
+endif()
+set(CMAKE_C_COMPILER "${_root}/bin/x86_64-w64-mingw32-clang${_exe}")
+set(CMAKE_CXX_COMPILER "${_root}/bin/x86_64-w64-mingw32-clang++${_exe}")
+set(CMAKE_RC_COMPILER "${_root}/bin/x86_64-w64-mingw32-windres${_exe}")
+set(CMAKE_FIND_ROOT_PATH "${_root}/x86_64-w64-mingw32")
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
