@@ -18,7 +18,8 @@ INSTALL ON YOUR OWN
 5. PLAY. In SETTINGS you find resolution, screen, sound, keys, language and folders.
 
 INSTALL WITH RECOMPLAUNCHER
-Add this game, run its Easy Setup with the ISO of your disc and press Play.
+Search its catalog for Ghost Rider, install this one, run Easy Setup with the ISO of your disc and press Play.
+Play opens the Zarathos launcher. To go straight to the game, change "Play Opens" in the game's settings there.
 
 GOOD TO KNOW
 - F11 switches between window and full screen. Play with keyboard or controller; SETTINGS has the keys.
@@ -62,7 +63,8 @@ INSTALAR POR CONTA PROPRIA
 5. JOGAR. Em CONFIGURAR ficam resolucao, tela, som, teclas, idioma e pastas.
 
 INSTALAR PELO RECOMPLAUNCHER
-Adicione este jogo, faca a configuracao facil com a ISO do seu disco e aperte Play.
+Procure Ghost Rider no catalogo, instale este, faca a configuracao facil com a ISO do seu disco e aperte Jogar.
+Jogar abre o launcher do Zarathos. Para ir direto ao jogo, mude "Play Opens" nas configuracoes do jogo, la mesmo.
 
 BOM SABER
 - F11 troca entre janela e tela cheia. Jogue com teclado ou controle; as teclas estao em CONFIGURAR.

@@ -53,5 +53,5 @@ Checklist vivo do projeto. Atualize conforme cada marco for concluído.
 - [x] O jogo é montado no PC do jogador, a partir do disco dele (`setup/prepare.py`): o pacote não leva código nem arquivos do jogo.
 - [x] Manifesto do RecompLauncher (`recomplauncher.json`), com configuração fácil a partir da ISO.
 - [x] Primeiro release, v0.1.0.
-- [ ] Listagem no catálogo do RecompLauncher.
+- [x] Listagem no catálogo do RecompLauncher.
 - [ ] Ler CHD.

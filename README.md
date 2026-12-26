@@ -21,7 +21,7 @@
 
 **[⬇️ Download for Windows](https://github.com/johnatan28/ZarathosRecomp/releases/latest)**
 
-<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+<a href="https://recomplauncher.com/game/zarathosrecomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
 **[Screenshots](#-screenshots)** ·
 **[What it adds](#-what-it-adds)** ·
@@ -83,7 +83,7 @@ It is a **static recompilation**: the game's own MIPS R5900 (Emotion Engine) cod
 - **Keyboard or controller**, with every button remappable.
 - **Faster loading:** level 3 takes about 6 seconds to load the first time and 3 the next, with an animation that keeps moving.
 - **Your progress is one file**, a memory card image that is easy to back up.
-- **[RecompLauncher](https://recomplauncher.com) support:** set up from your ISO and change the settings on the game's page.
+- **On [RecompLauncher](https://recomplauncher.com/game/zarathosrecomp):** set up from your ISO and change the settings on the game's page. Play opens the launcher, or goes straight to the game if you prefer.
 
 ---
 
@@ -96,9 +96,13 @@ It is a **static recompilation**: the game's own MIPS R5900 (Emotion Engine) cod
 | 🖥️ **PC** | 64-bit Windows 10/11, a processor with SSE4.1, a graphics card with OpenGL 3.3 |
 | 💾 **Space** | 6 GB free to install; about 3.2 GB afterwards |
 
+**With [RecompLauncher](https://recomplauncher.com/game/zarathosrecomp):** install it, run Easy Setup with your ISO and press Play.
+
+**On your own:**
+
 1. Download the zip from the **[latest release](https://github.com/johnatan28/ZarathosRecomp/releases/latest)** and extract the whole folder somewhere you can write to.
 2. Open **`ZarathosLauncher.exe`** and choose **PLAY**, then **FIND THE GAME**, and pick your ISO.
-3. The launcher copies the game's files and builds the game for your PC. That took three and a half minutes on the test PC (Ryzen 7 3700X, 8 cores); a slower processor takes longer. It happens once, and nothing is downloaded.
+3. The launcher copies the game's files and builds the game for your PC. That took between three and a half and five minutes on the test PC (Ryzen 7 3700X, 8 cores); a slower processor takes longer. It happens once, and nothing is downloaded.
 4. **PLAY**.
 
 If Windows or your antivirus complains, `ANTIVIRUS.txt` in the package explains why and what to check.
@@ -121,7 +125,7 @@ If Windows or your antivirus complains, `ANTIVIRUS.txt` in the package explains 
 
 ## 🧭 State of the game
 
-This is a **first test release**. What has been played so far:
+This is an **early test release**. What has been played so far:
 
 | Level | State |
 |---|---|
@@ -142,6 +146,7 @@ This is a **first test release**. What has been played so far:
 **Known problems**
 - At 5x and 6x, the heaviest fights can fall below 60 fps, depending on the graphics card. Choose 4x or lower.
 - The opening scene of level 3 comes without its black bars the first time the save is loaded after opening the game.
+- While the window is minimized, the game slows to under 10 fps and its sound breaks up. Pause it first.
 - The controller does not vibrate yet.
 - Memory cards made by PCSX2 (8,650,752 bytes, with ECC) are refused for now.
 

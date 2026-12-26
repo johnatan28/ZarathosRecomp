@@ -22,8 +22,8 @@
   },
   "start": {
     "program": ["ZarathosLauncher.exe"],
-    "args": ["--play", "--data", "{data}"],
-    "opens": "game"
+    "args": ["--data", "{data}"],
+    "opens": "launcher"
   },
   "config": [{ "format": "ini", "file": [{ "path": "{data}/launcher.ini" }] }],
   "settings": [
@@ -114,8 +114,8 @@
       "group": "Game",
       "in": "args",
       "choices": [
-        { "label": "The game", "args": [] },
-        { "label": "Zarathos launcher", "args": ["--window"] }
+        { "label": "Zarathos launcher", "args": [] },
+        { "label": "The game", "args": ["--play"] }
       ]
     }
   ],

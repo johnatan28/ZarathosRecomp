@@ -526,8 +526,11 @@ namespace
         }
         escritas.insert("volume"); // de arrastar: nao tem "set"
         confere(escritas == padroes && escritas.size() == 7, "manifesto: toda escolha tem padrao (" + std::to_string(escritas.size()) + ")");
-        for (const char *s : {"--prepare", "--play", "--data", "--game={input:game}", "--window", "ZarathosLauncher.exe"})
+        for (const char *s : {"--prepare", "--play", "--data", "--game={input:game}", "ZarathosLauncher.exe"})
             confere(m.find(std::string("\"") + s + "\"") != std::string::npos, std::string("manifesto: usa ") + s);
+        // Pedido do dono: Jogar abre a janela do launcher. Ir direto ao jogo e escolha de quem joga ("Play Opens").
+        confere(std::regex_search(m, std::regex("\"args\": \\[\"--data\", \"\\{data\\}\"\\],\\s*\"opens\": \"launcher\"")), "manifesto: Jogar abre o launcher");
+        confere(std::regex_search(m, std::regex("\"Zarathos launcher\", \"args\": \\[\\] \\},\\s*\\{ \"label\": \"The game\", \"args\": \\[\"--play\"\\]")), "manifesto: ir direto ao jogo e uma escolha");
         const Config padrao;
         for (const std::string &s : {"{data}/" + padrao.jogo, "{data}/" + padrao.pastaLogs, "{data}/" + padrao.pastaTexturas, "{data}/" + texto(caminho(padrao.cartao).parent_path())})
             confere(m.find("\"" + s + "\"") != std::string::npos, "manifesto: aponta para " + s);
