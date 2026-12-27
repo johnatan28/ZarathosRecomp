@@ -1,0 +1,18 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Ghost Rider",
+  "project": "ZarathosRecomp",
+  "system": "PlayStation 2",
+  "type": "recomp",
+  "status": "playable",
+  "targets": ["Windows"],
+  "toolchain": "PS2Recomp",
+  "original": [{ "region": "USA", "serial": "SLUS-21306" }],
+  "launchers": [{ "path": "recomplauncher.json" }],
+  "maintainers": [{ "name": "johnatan28", "link": "https://github.com/johnatan28" }],
+  "links": [
+    { "label": "Releases", "url": "https://github.com/johnatan28/ZarathosRecomp/releases/latest" },
+    { "label": "RecompLauncher", "url": "https://recomplauncher.com/game/zarathosrecomp" }
+  ],
+  "notes": "First public release (v0.1.1). Requires the USA release (SLUS-21306); the European release does not work. Bug reports with logs are welcome."
+}
